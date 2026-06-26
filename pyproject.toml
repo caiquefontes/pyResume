@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gerar-documento"
+version = "0.1.0"
+description = "Ferramenta para download de áudio do YouTube e transcrição para texto."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "GerarDocumento Team"},
+]
+dependencies = [
+    "yt-dlp>=2024.0.0",
+    "SpeechRecognition>=3.10.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-mock>=3.10",
+    "black>=24.0",
+    "ruff>=0.1.0",
+    "pylint>=3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 120
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "D"]
+
+[tool.pylint]
+max-line-length = 120
+
+[project.scripts]
+gerar-documento = "src.main:main"

@@ -1,0 +1,12 @@
+# Dependências do projeto
+yt-dlp>=2024.0.0
+openai-whisper>=20231117
+python-dotenv>=1.0.0
+sumy>=0.12.0
+
+# Dependências de desenvolvimento
+pytest>=7.0
+pytest-mock>=3.10
+black>=24.0
+ruff>=0.1.0
+pylint>=3.0
